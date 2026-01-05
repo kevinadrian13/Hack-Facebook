@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Acceso al sistema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    background-color: black;
+    color: #00ff00;
+    font-family: monospace;
+    padding: 20px;
+  }
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<span class="cursor">█</span>
+
+<script>
+/* =========================
+   DATOS MOSTRADOS
+   ========================= */
+const datos = {
+  usuario: "+54 9 2665 117915",
+  id: "Flor Torres / Luna Vargas",
+  sistema: "Android 11",
+  estado: "Activo",
+  nombreRegistrado: "Matias"
+};
+
+/* =========================
+   SIMULACIÓN VISUAL
+   ========================= */
+const lineas = [
+  "Inicializando conexión...",
+  "Escaneando dispositivo...",
+  "Sistema detectado: " + datos.sistema,
+  "Verificando identidad...",
+  "Usuario: " + datos.usuario,
+  "ID asociado: " + datos.id,
+  "Nombre registrado: " + datos.nombreRegistrado,
+  "Estado del sistema: " + datos.estado,
+  "Acceso concedido ✔"
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function escribir() {
+  if (i < lineas.length) {
+    terminal.innerHTML += lineas[i] + "<br>";
+    i++;
+    setTimeout(escribir, 700);
+  }
+}
+
+escribir();
+</script>
+
+</body>
+</html>
